@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="RealEstateApp.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:RealEstateApp.ViewModels"
+    Title="{Binding Title}"
+    x:DataType="vm:SettingsPageViewModel">
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="20">
+            
+            <!-- Header -->
+            <Label 
+                Text="Text-to-Speech Settings"
+                FontSize="Large"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                Margin="0,0,0,20" />
+
+            <!-- Volume Setting -->
+            <StackLayout Spacing="10">
+                <Label Text="{Binding Volume, StringFormat='Volume: {0:F2}'}" 
+                       FontSize="Medium"
+                       FontAttributes="Bold" />
+                <Slider 
+                    x:Name="VolumeSlider"
+                    Value="{Binding Volume}"
+                    Minimum="0"
+                    Maximum="1"
+                    ThumbColor="{AppThemeBinding Light=Blue, Dark=LightBlue}"
+                    MinimumTrackColor="{AppThemeBinding Light=Blue, Dark=LightBlue}" />
+                <Label Text="Drag to adjust volume (0.0 - 1.0)" 
+                       FontSize="Small"
+                       TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+            </StackLayout>
+
+            <!-- Pitch Setting -->
+            <StackLayout Spacing="10">
+                <Label Text="{Binding Pitch, StringFormat='Pitch: {0:F2}'}" 
+                       FontSize="Medium"
+                       FontAttributes="Bold" />
+                <Slider 
+                    x:Name="PitchSlider"
+                    Value="{Binding Pitch}"
+                    Minimum="0.1"
+                    Maximum="2.0"
+                    ThumbColor="{AppThemeBinding Light=Green, Dark=LightGreen}"
+                    MinimumTrackColor="{AppThemeBinding Light=Green, Dark=LightGreen}" />
+                <Label Text="Drag to adjust pitch (0.1 - 2.0)" 
+                       FontSize="Small"
+                       TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+            </StackLayout>
+
+            <!-- Locale Setting -->
+            <StackLayout Spacing="10">
+                <Label Text="Language/Locale" 
+                       FontSize="Medium"
+                       FontAttributes="Bold" />
+                <Picker 
+                    ItemsSource="{Binding Locales}"
+                    SelectedItem="{Binding SelectedLocale}"
+                    ItemDisplayBinding="{Binding Name}"
+                    Title="Select Language" />
+                <Label Text="Choose the language for text-to-speech" 
+                       FontSize="Small"
+                       TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+            </StackLayout>
+
+            <!-- Reset Button -->
+            <Button 
+                Text="Reset to Default"
+                Command="{Binding ResetToDefaultCommand}"
+                BackgroundColor="{AppThemeBinding Light=Orange, Dark=DarkOrange}"
+                TextColor="White"
+                Margin="0,20,0,0"
+                HorizontalOptions="Center"
+                WidthRequest="200" />
+
+            <!-- Info -->
+            <StackLayout Spacing="5" Margin="0,20,0,0">
+                <Label Text="Settings Information:" 
+                       FontSize="Small"
+                       FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                <Label Text="• Settings are automatically saved when you navigate away from this page"
+                       FontSize="Small"
+                       TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                <Label Text="• Default values: Volume = 0.5, Pitch = 1.0"
+                       FontSize="Small"
+                       TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                <Label Text="• Pitch cannot be set to 0.0 for proper speech functionality"
+                       FontSize="Small"
+                       TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+            </StackLayout>
+
+        </StackLayout>
+    </ScrollView>
+
+</ContentPage>
