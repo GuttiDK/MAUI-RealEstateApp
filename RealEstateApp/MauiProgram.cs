@@ -52,6 +52,9 @@ public static class MauiProgram
         // Register Map service
         builder.Services.AddSingleton<IMap>(Map.Default);
 
+        // Register Authentication service
+        builder.Services.AddSingleton<IAuthenticationService, AuthenticationService>();
+
         builder.Services.AddSingleton<IPropertyService, MockRepository>();
         builder.Services.AddSingleton<PropertyListPage>();
         builder.Services.AddSingleton<PropertyListPageViewModel>();
@@ -73,6 +76,10 @@ public static class MauiProgram
 
         builder.Services.AddTransient<SettingsPage>();
         builder.Services.AddTransient<SettingsPageViewModel>();
+
+        // Register Login pages
+        builder.Services.AddTransient<LoginPage>();
+        builder.Services.AddTransient<LoginPageViewModel>();
 
 #if DEBUG
         builder.Logging.AddDebug();

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="RealEstateApp.Views.LoginPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:RealEstateApp.ViewModels"
+    Title="{Binding Title}"
+    x:DataType="vm:LoginPageViewModel"
+    Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <Grid RowDefinitions="*,Auto,*" Padding="40">
+            
+            <!-- Top spacer -->
+            <BoxView Grid.Row="0" />
+
+            <!-- Login Form -->
+            <StackLayout Grid.Row="1" Spacing="20" VerticalOptions="Center">
+                
+                <!-- App Logo/Title -->
+                <StackLayout Spacing="10" Margin="0,0,0,40">
+                    <Label 
+                        Text="??"
+                        FontSize="60"
+                        HorizontalOptions="Center" />
+                    <Label 
+                        Text="RealEstate App"
+                        FontSize="28"
+                        FontAttributes="Bold"
+                        HorizontalOptions="Center"
+                        TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                    <Label 
+                        Text="Log ind for at fortsætte"
+                        FontSize="16"
+                        HorizontalOptions="Center"
+                        TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                </StackLayout>
+
+                <!-- Username Field -->
+                <StackLayout Spacing="5">
+                    <Label 
+                        Text="Brugernavn"
+                        FontSize="16"
+                        FontAttributes="Bold" />
+                    <Entry 
+                        Text="{Binding Username}"
+                        Placeholder="Indtast brugernavn"
+                        ClearButtonVisibility="WhileEditing"
+                        ReturnType="Next" />
+                </StackLayout>
+
+                <!-- Password Field -->
+                <StackLayout Spacing="5">
+                    <Label 
+                        Text="Adgangskode"
+                        FontSize="16"
+                        FontAttributes="Bold" />
+                    <Entry 
+                        Text="{Binding Password}"
+                        Placeholder="Indtast adgangskode"
+                        IsPassword="True"
+                        ClearButtonVisibility="WhileEditing"
+                        ReturnType="Done" />
+                </StackLayout>
+
+                <!-- Error Message -->
+                <Label 
+                    Text="{Binding ErrorMessage}"
+                    TextColor="Red"
+                    FontSize="14"
+                    IsVisible="{Binding IsErrorVisible}"
+                    HorizontalOptions="Center" />
+
+                <!-- Login Button -->
+                <Button 
+                    Text="Log Ind"
+                    Command="{Binding LoginCommand}"
+                    IsEnabled="{Binding IsLoginEnabled}"
+                    BackgroundColor="{AppThemeBinding Light=Blue, Dark=DarkBlue}"
+                    TextColor="White"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    HeightRequest="50"
+                    CornerRadius="25"
+                    Margin="0,20,0,0" />
+
+                <!-- Loading Indicator -->
+                <ActivityIndicator 
+                    IsRunning="{Binding IsBusy}"
+                    IsVisible="{Binding IsBusy}"
+                    Color="{AppThemeBinding Light=Blue, Dark=LightBlue}"
+                    HeightRequest="30" />
+
+                <!-- Demo Login Button -->
+                <Button 
+                    Text="Fyld Demo Login"
+                    Command="{Binding DemoLoginCommand}"
+                    BackgroundColor="{AppThemeBinding Light=Gray, Dark=DarkGray}"
+                    TextColor="White"
+                    FontSize="14"
+                    HeightRequest="40"
+                    CornerRadius="20"
+                    Margin="0,20,0,0" />
+
+                <!-- Login Instructions -->
+                <StackLayout Spacing="5" Margin="0,30,0,0">
+                    <Label 
+                        Text="Demo Login Oplysninger:"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        HorizontalOptions="Center"
+                        TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                    <Label 
+                        Text="• Brugernavn: demo, Adgangskode: demo"
+                        FontSize="12"
+                        HorizontalOptions="Center"
+                        TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                    <Label 
+                        Text="• Brugernavn: admin, Adgangskode: password123"
+                        FontSize="12"
+                        HorizontalOptions="Center"
+                        TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                    <Label 
+                        Text="• Brugernavn: user, Adgangskode: user123"
+                        FontSize="12"
+                        HorizontalOptions="Center"
+                        TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                </StackLayout>
+
+            </StackLayout>
+
+            <!-- Bottom spacer -->
+            <BoxView Grid.Row="2" />
+
+        </Grid>
+    </ScrollView>
+
+</ContentPage>

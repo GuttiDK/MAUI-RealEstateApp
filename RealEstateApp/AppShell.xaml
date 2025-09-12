@@ -6,6 +6,15 @@
     xmlns:views="clr-namespace:RealEstateApp.Views"
     Shell.FlyoutBehavior="Flyout">
 
+    <!-- Login Shell Content (no flyout) -->
+    <ShellContent
+        x:Name="LoginShell"
+        Title="Login"
+        ContentTemplate="{DataTemplate views:LoginPage}"
+        Route="login"
+        Shell.FlyoutBehavior="Disabled" />
+
+    <!-- Main App Shell Contents -->
     <ShellContent
         Title="PropertyList"
         ContentTemplate="{DataTemplate views:PropertyListPage}"

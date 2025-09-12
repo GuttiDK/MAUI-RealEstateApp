@@ -77,19 +77,38 @@
                 HorizontalOptions="Center"
                 WidthRequest="200" />
 
+            <!-- Account Section -->
+            <StackLayout Spacing="15" Margin="0,40,0,0">
+                <Label 
+                    Text="Account"
+                    FontSize="Large"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center" />
+                
+                <!-- Logout Button -->
+                <Button 
+                    Text="Log Out"
+                    Command="{Binding LogoutCommand}"
+                    BackgroundColor="{AppThemeBinding Light=Red, Dark=DarkRed}"
+                    TextColor="White"
+                    HorizontalOptions="Center"
+                    WidthRequest="200"
+                    CornerRadius="25" />
+            </StackLayout>
+
             <!-- Info -->
             <StackLayout Spacing="5" Margin="0,20,0,0">
                 <Label Text="Settings Information:" 
                        FontSize="Small"
                        FontAttributes="Bold"
                        TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
-                <Label Text="• Settings are automatically saved when you navigate away from this page"
+                <Label Text="â€¢ Settings are automatically saved when you navigate away from this page"
                        FontSize="Small"
                        TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
-                <Label Text="• Default values: Volume = 0.5, Pitch = 1.0"
+                <Label Text="â€¢ Default values: Volume = 0.5, Pitch = 1.0"
                        FontSize="Small"
                        TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
-                <Label Text="• Pitch cannot be set to 0.0 for proper speech functionality"
+                <Label Text="â€¢ Pitch cannot be set to 0.0 for proper speech functionality"
                        FontSize="Small"
                        TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
             </StackLayout>

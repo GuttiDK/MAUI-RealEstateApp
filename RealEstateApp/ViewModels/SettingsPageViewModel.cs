@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.Windows.Input;
+using RealEstateApp.Services;
 
 namespace RealEstateApp.ViewModels;
 
@@ -12,13 +13,18 @@ public class SettingsPageViewModel : BaseViewModel
     private const double DefaultVolume = 0.5;
     private const double DefaultPitch = 1.0;
 
+    private readonly ITextToSpeech textToSpeech;
+    private readonly IAuthenticationService authenticationService;
+    
     private double _volume;
     private double _pitch;
     private Locale _selectedLocale;
     private ObservableCollection<Locale> _locales;
 
-    public SettingsPageViewModel()
+    public SettingsPageViewModel(ITextToSpeech textToSpeech, IAuthenticationService authenticationService)
     {
+        this.textToSpeech = textToSpeech;
+        this.authenticationService = authenticationService;
         Title = "Settings";
         Locales = new ObservableCollection<Locale>();
         
@@ -61,13 +67,16 @@ public class SettingsPageViewModel : BaseViewModel
     private Command resetToDefaultCommand;
     public ICommand ResetToDefaultCommand => resetToDefaultCommand ??= new Command(ResetToDefault);
 
+    private Command logoutCommand;
+    public ICommand LogoutCommand => logoutCommand ??= new Command(async () => await LogoutAsync());
+
     private void LoadSettings()
     {
-        Volume = Preferences.Default.Get(VolumeKey, DefaultVolume);
-        Pitch = Preferences.Default.Get(PitchKey, DefaultPitch);
+        Volume = Preferences.Get(VolumeKey, DefaultVolume);
+        Pitch = Preferences.Get(PitchKey, DefaultPitch);
         
         // Load saved locale
-        var savedLocale = Preferences.Default.Get(LocaleKey, string.Empty);
+        var savedLocale = Preferences.Get(LocaleKey, string.Empty);
         if (!string.IsNullOrEmpty(savedLocale))
         {
             // We'll set this after locales are loaded
@@ -76,12 +85,12 @@ public class SettingsPageViewModel : BaseViewModel
 
     public void SaveSettings()
     {
-        Preferences.Default.Set(VolumeKey, Volume);
-        Preferences.Default.Set(PitchKey, Pitch);
+        Preferences.Set(VolumeKey, Volume);
+        Preferences.Set(PitchKey, Pitch);
         
         if (SelectedLocale != null)
         {
-            Preferences.Default.Set(LocaleKey, SelectedLocale.Id);
+            Preferences.Set(LocaleKey, SelectedLocale.Id);
         }
     }
 
@@ -97,11 +106,35 @@ public class SettingsPageViewModel : BaseViewModel
         }
     }
 
+    private async Task LogoutAsync()
+    {
+        try
+        {
+            var confirmLogout = await Shell.Current.DisplayAlert(
+                "Log Ud", 
+                "Er du sikker på, at du vil logge ud?", 
+                "Ja", 
+                "Nej");
+
+            if (confirmLogout)
+            {
+                await authenticationService.LogoutAsync();
+                
+                // Navigate to login page
+                await Shell.Current.GoToAsync("//login");
+            }
+        }
+        catch (Exception ex)
+        {
+            await Shell.Current.DisplayAlert("Fejl", $"Der opstod en fejl ved udlogning: {ex.Message}", "OK");
+        }
+    }
+
     private async void LoadLocalesAsync()
     {
         try
         {
-            var locales = await TextToSpeech.Default.GetLocalesAsync();
+            var locales = await textToSpeech.GetLocalesAsync();
             Locales.Clear();
             
             foreach (var locale in locales)
@@ -110,7 +143,7 @@ public class SettingsPageViewModel : BaseViewModel
             }
 
             // Set saved locale or default to first one
-            var savedLocale = Preferences.Default.Get(LocaleKey, string.Empty);
+            var savedLocale = Preferences.Get(LocaleKey, string.Empty);
             if (!string.IsNullOrEmpty(savedLocale))
             {
                 SelectedLocale = Locales.FirstOrDefault(l => l.Id == savedLocale) ?? Locales.FirstOrDefault();

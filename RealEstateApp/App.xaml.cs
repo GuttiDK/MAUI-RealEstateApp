@@ -1,4 +1,6 @@
-﻿namespace RealEstateApp;
+﻿using RealEstateApp.Services;
+
+namespace RealEstateApp;
 
 public partial class App : Application
 {
@@ -9,6 +11,11 @@ public partial class App : Application
 
     protected override Window CreateWindow(IActivationState activationState)
     {
-        return new Window(new AppShell());
+        var shell = new AppShell();
+        
+        // Start with login page as default
+        shell.CurrentItem = shell.Items.FirstOrDefault(item => item.Route == "login");
+        
+        return new Window(shell);
     }
 }
